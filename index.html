@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dhuha TopUp - Gaming Neon Premium</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0a2a 0%, #1a0033 50%, #000814 100%);
+    color: #fff;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background particles */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 255, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 40% 80%, rgba(0, 255, 0, 0.1) 0%, transparent 20%);
+    z-index: -2;
+}
+
+/* Animated background */
+@keyframes bgAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #0a0a2a, #1a0033, #000814, #0a0a2a);
+    background-size: 400% 400%;
+    animation: bgAnimation 15s ease infinite;
+    z-index: -3;
+}
+
+/* Header dengan efek neon */
+header {
+    text-align: center;
+    padding: 25px 20px;
+    background: rgba(0, 0, 20, 0.85);
+    border-bottom: 2px solid #00ffff;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(45deg, #00ffff, #00ccff, #0099ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+}
+
+header h1 i {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.tagline {
+    color: #aaa;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Games Grid */
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.game {
+    background: linear-gradient(145deg, rgba(0, 0, 30, 0.8), rgba(0, 20, 40, 0.8));
+    border: 2px solid #00ffff;
+    border-radius: 20px;
+    padding: 25px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+}
+
+.game::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: 0.5s;
+}
+
+.game:hover::before {
+    left: 100%;
+}
+
+.game:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 255, 255, 0.4);
+    border-color: #ff00ff;
+}
+
+.game.active {
+    border-color: #ff00ff;
+    box-shadow: 0 0 40px rgba(255, 0, 255, 0.6);
+    background: linear-gradient(145deg, rgba(0, 0, 40, 0.9), rgba(20, 0, 50, 0.9));
+}
+
+.game img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px #00ffff);
+    margin-bottom: 15px;
+    transition: transform 0.3s;
+}
+
+.game:hover img {
+    transform: scale(1.1);
+}
+
+.game span {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #fff;
+    display: block;
+    margin-top: 10px;
+}
+
+/* Form Container */
+.form-container {
+    background: rgba(0, 0, 20, 0.85);
+    border-radius: 25px;
+    padding: 30px;
+    margin-top: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card Styles */
+.card {
+    background: linear-gradient(145deg, rgba(10, 10, 40, 0.9), rgba(20, 0, 40, 0.9));
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #00ffff;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Input Styles */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #aaa;
+    font-size: 1rem;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(0, 0, 30, 0.8);
+    border: 2px solid #00ffff;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s;
+    outline: none;
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: #ff00ff;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+    background: rgba(0, 0, 40, 0.9);
+}
+
+.input-group input::placeholder {
+    color: #666;
+}
+
+/* Package List */
+.paket-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Scrollbar Styling */
+.paket-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.paket-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 30, 0.5);
+    border-radius: 10px;
+}
+
+.paket-list::-webkit-scrollbar-thumb {
+    background: #00ffff;
+    border-radius: 10px;
+}
+
+.paket-list::-webkit-scrollbar-thumb:hover {
+    background: #ff00ff;
+}
+
+.paket {
+    background: rgba(0, 0, 30, 0.7);
+    border: 1px solid #00ffff;
+    border-radius: 15px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.paket::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: 0.5s;
+}
+
+.paket:hover::before {
+    transform: translateX(100%);
+}
+
+.paket:hover {
+    border-color: #ff00ff;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.paket.active {
+    background: linear-gradient(145deg, rgba(0, 100, 255, 0.3), rgba(255, 0, 255, 0.3));
+    border-color: #ff00ff;
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.4);
+}
+
+.paket b {
+    font-size: 1.1rem;
+    color: #fff;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.paket .price {
+    color: #00ffaa;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.paket .original-price {
+    color: #aaa;
+    font-size: 0.9rem;
+    text-decoration: line-through;
+    margin-left: 10px;
+}
+
+/* Payment Section */
+.payment-options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.payment-option {
+    flex: 1;
+    min-width: 150px;
+    background: rgba(0, 0, 30, 0.7);
+    border: 2px solid #00ffff;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.payment-option:hover {
+    border-color: #ff00ff;
+    transform: translateY(-5px);
+}
+
+.payment-option.active {
+    background: linear-gradient(145deg, rgba(0, 100, 255, 0.3), rgba(255, 0, 255, 0.3));
+    border-color: #ff00ff;
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.4);
+}
+
+.payment-option i {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.payment-option.dana i { color: #00a3ff; }
+.payment-option.gopay i { color: #00aa13; }
+.payment-option.qris i { color: #6a11cb; }
+
+/* Order Summary */
+.order-summary {
+    background: linear-gradient(145deg, rgba(0, 20, 40, 0.9), rgba(20, 0, 40, 0.9));
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 25px;
+    border: 2px solid rgba(0, 255, 255, 0.3);
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #00ffaa;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid rgba(0, 255, 255, 0.3);
+}
+
+/* Checkout Button */
+.checkout-btn {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(45deg, #00ffff, #00ccff);
+    border: none;
+    border-radius: 15px;
+    color: #000;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+}
+
+.checkout-btn:hover {
+    background: linear-gradient(45deg, #ff00ff, #ff0099);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(255, 0, 255, 0.4);
+    color: #fff;
+}
+
+.checkout-btn:active {
+    transform: translateY(0);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    background: rgba(0, 0, 20, 0.85);
+    border-top: 2px solid rgba(0, 255, 255, 0.3);
+    color: #aaa;
+}
+
+.copyright {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.whatsapp-contact {
+    color: #00ffaa;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .games {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .paket-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .payment-options {
+        flex-direction: column;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .games {
+        grid-template-columns: 1fr;
+    }
+    
+    .paket-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    .card {
+        padding: 20px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+<header>
+    <h1><i class="fas fa-bolt"></i> Dhuha TopUp ⚡ Gaming Neon</h1>
+    <p class="tagline">Top Up Game Termurah • Proses Instan • 24 Jam Online</p>
+</header>
+
+<div class="container">
+    <div class="games">
+        <div class="game active" data-game="ff">
+            <img src="https://cdn-icons-png.flaticon.com/512/871/871366.png" alt="Free Fire">
+            <span>Free Fire</span>
+        </div>
+        <div class="game" data-game="ml">
+            <img src="https://cdn-icons-png.flaticon.com/512/871/871393.png" alt="Mobile Legends">
+            <span>Mobile Legends</span>
+        </div>
+        <div class="game" data-game="bs">
+            <img src="https://cdn-icons-png.flaticon.com/512/3612/3612569.png" alt="Bloods Strike">
+            <span>Bloods Strike</span>
+        </div>
+        <div class="game" data-game="pulsa">
+            <img src="https://cdn-icons-png.flaticon.com/512/3067/3067256.png" alt="Pulsa">
+            <span>Isi Pulsa</span>
+        </div>
+    </div>
+
+    <div id="form-container" class="form-container">
+        <!-- Game ID Input -->
+        <div class="card">
+            <h3><i class="fas fa-id-card"></i> Masukkan Data Game</h3>
+            <div class="input-group">
+                <label id="id-label">Masukkan ID Free Fire (hanya angka)</label>
+                <input type="text" id="idgame" placeholder="Contoh: 1234567890" maxlength="20">
+                <small id="id-hint" style="color: #aaa; margin-top: 5px; display: block;"></small>
+            </div>
+        </div>
+
+        <!-- Package Selection -->
+        <div class="card">
+            <h3><i class="fas fa-box-open"></i> Pilih Paket</h3>
+            <div class="paket-list" id="paketList"></div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="card">
+            <h3><i class="fas fa-credit-card"></i> Metode Pembayaran</h3>
+            <div class="payment-options">
+                <div class="payment-option dana active" data-payment="DANA">
+                    <i class="fas fa-wallet"></i>
+                    <span>DANA</span>
+                </div>
+                <div class="payment-option gopay" data-payment="GOPAY">
+                    <i class="fab fa-google-wallet"></i>
+                    <span>GOPAY</span>
+                </div>
+                <div class="payment-option qris" data-payment="QRIS DavPay">
+                    <i class="fas fa-qrcode"></i>
+                    <span>QRIS DavPay</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h3><i class="fas fa-receipt"></i> Ringkasan Pesanan</h3>
+            <div class="order-item">
+                <span>Game:</span>
+                <span id="summary-game">Free Fire</span>
+            </div>
+            <div class="order-item">
+                <span>ID Game:</span>
+                <span id="summary-id">-</span>
+            </div>
+            <div class="order-item">
+                <span>Paket:</span>
+                <span id="summary-paket">-</span>
+            </div>
+            <div class="order-item">
+                <span>Harga:</span>
+                <span id="summary-harga">Rp 0</span>
+            </div>
+            <div class="order-total">
+                <span>TOTAL:</span>
+                <span id="summary-total">Rp 0</span>
+            </div>
+        </div>
+
+        <!-- Checkout Button -->
+        <button class="checkout-btn" onclick="checkout()">
+            <i class="fab fa-whatsapp"></i> LANJUT KE WHATSAPP
+        </button>
+    </div>
+</div>
+
+<footer>
+    <p class="copyright">© 2024 Dhuha TopUp • Aman • Cepat • Terpercaya</p>
+    <p class="whatsapp-contact">WhatsApp CS: 6285167169821</p>
+</footer>
+
+<script>
+// Game Data - Harga sesuai permintaan
+const gameData = {
+    "ff": {
+        name: "Free Fire",
+        placeholder: "Masukkan ID Free Fire (hanya angka)",
+        hint: "Contoh: 1234567890 (tanpa spasi atau karakter lain)",
+        packages: [
+            {name: "10 Diamonds", price: 1690},
+            {name: "15 Diamonds", price: 2690},
+            {name: "20 Diamonds", price: 3690},
+            {name: "30 Diamonds", price: 4690},
+            {name: "40 Diamonds", price: 6690},
+            {name: "60 Diamonds", price: 8690},
+            {name: "75 Diamonds", price: 9690},
+            {name: "80 Diamonds", price: 10690},
+            {name: "95 Diamonds", price: 12690},
+            {name: "100 Diamonds", price: 13690},
+            {name: "130 Diamonds", price: 17690},
+            {name: "150 Diamonds", price: 19690},
+            {name: "160 Diamonds", price: 21690},
+            {name: "180 Diamonds", price: 23690},
+            {name: "200 Diamonds", price: 25690},
+            {name: "210 Diamonds", price: 26690},
+            {name: "250 Diamonds", price: 32690},
+            {name: "280 Diamonds", price: 35690},
+            {name: "300 Diamonds", price: 38690},
+            {name: "355 Diamonds", price: 44690},
+            {name: "400 Diamonds", price: 50690},
+            {name: "500 Diamonds", price: 62690},
+            {name: "515 Diamonds", price: 65690},
+            {name: "600 Diamonds", price: 76690},
+            {name: "720 Diamonds", price: 88690},
+            {name: "790 Diamonds", price: 98690},
+            {name: "860 Diamonds", price: 106690},
+            {name: "1000 Diamonds", price: 124690},
+            {name: "FF Level Up Pass Lv 6", price: 6690},
+            {name: "FF Level Up Pass Lv 10", price: 9690},
+            {name: "FF Level Up Pass Lv 20 A", price: 10690},
+            {name: "FF Level Up Pass Lv 20 B", price: 14690},
+            {name: "FF BP Card", price: 42690}
+        ]
+    },
+    "ml": {
+        name: "Mobile Legends",
+        placeholder: "Masukkan ID ML (Contoh: 12345(1234))",
+        hint: "Format: ID(Server) - Contoh: 12345(1234)",
+        packages: [
+            {name: "56 Diamonds", price: 14690},
+            {name: "60 Diamonds", price: 15690},
+            {name: "65 Diamonds", price: 16690},
+            {name: "71 Diamonds", price: 17690},
+            {name: "80 Diamonds", price: 20690},
+            {name: "86 Diamonds", price: 21690},
+            {name: "100 Diamonds", price: 25690},
+            {name: "110 Diamonds", price: 27690},
+            {name: "128 Diamonds", price: 32690},
+            {name: "140 Diamonds", price: 35690},
+            {name: "170 Diamonds", price: 42690},
+            {name: "200 Diamonds", price: 50690},
+            {name: "257 Diamonds", price: 63690},
+            {name: "300 Diamonds", price: 72690},
+            {name: "344 Diamonds", price: 83690},
+            {name: "400 Diamonds", price: 96690},
+            {name: "514 Diamonds", price: 123690},
+            {name: "600 Diamonds", price: 145690},
+            {name: "706 Diamonds", price: 170690},
+            {name: "878 Diamonds", price: 210690},
+            {name: "1050 Diamonds", price: 250690},
+            {name: "Twilight Pass", price: 142690},
+            {name: "Weekly Diamond Pass", price: 28790}
+        ]
+    },
+    "bs": {
+        name: "Bloods Strike",
+        placeholder: "Masukkan ID Bloods Strike (hanya angka)",
+        hint: "Contoh: 123456789",
+        packages: [
+            {name: "100 Gold", price: 12890},
+            {name: "300 Gold", price: 34290},
+            {name: "500 Gold", price: 56790},
+            {name: "1000 Gold", price: 117690},
+            {name: "Level Up Pass", price: 26290}
+        ]
+    },
+    "pulsa": {
+        name: "Pulsa",
+        placeholder: "Masukkan Nomor Telepon",
+        hint: "Contoh: 628123456789 (awali dengan 62)",
+        packages: [
+            {name: "5000", price: 6500},
+            {name: "10000", price: 11200},
+            {name: "15000", price: 16000},
+            {name: "20000", price: 20999},
+            {name: "25000", price: 25999},
+            {name: "30000", price: 30999},
+            {name: "35000", price: 35999},
+            {name: "40000", price: 40750},
+            {name: "45000", price: 45750},
+            {name: "50000", price: 50750},
+            {name: "55000", price: 55750},
+            {name: "60000", price: 60700},
+            {name: "65000", price: 65700},
+            {name: "70000", price: 70700},
+            {name: "75000", price: 75700},
+            {name: "80000", price: 80600},
+            {name: "85000", price: 85600},
+            {name: "90000", price: 90600},
+            {name: "95000", price: 95600},
+            {name: "100000", price: 100500},
+            {name: "150000", price: 150500},
+            {name: "200000", price: 200500}
+        ]
+    }
+};
+
+// State variables
+let currentGame = 'ff';
+let selectedPackage = null;
+let selectedPayment = 'DANA';
+let phoneNumber = '6285167169821';
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    // Game selection
+    document.querySelectorAll('.game').forEach(game => {
+        game.addEventListener('click', function() {
+            document.querySelectorAll('.game').forEach(g => g.classList.remove('active'));
+            this.classList.add('active');
+            
+            currentGame = this.dataset.game;
+            selectedPackage = null;
+            loadGameData();
+            updateSummary();
+        });
+    });
+
+    // Payment selection
+    document.querySelectorAll('.payment-option').forEach(option => {
+        option.addEventListener('click', function() {
+            document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+            this.classList.add('active');
+            selectedPayment = this.dataset.payment;
+            updateSummary();
+        });
+    });
+
+    // ID input handling
+    document.getElementById('idgame').addEventListener('input', function() {
+        handleInput();
+        updateSummary();
+    });
+
+    // Load initial game data
+    loadGameData();
+    showForm();
+});
+
+// Load game data
+function loadGameData() {
+    const game = gameData[currentGame];
+    
+    // Update form labels
+    document.getElementById('id-label').textContent = `Masukkan Data ${game.name}`;
+    document.getElementById('idgame').placeholder = game.placeholder;
+    document.getElementById('id-hint').textContent = game.hint;
+    
+    // Clear input
+    document.getElementById('idgame').value = '';
+    
+    // Load packages
+    const paketList = document.getElementById('paketList');
+    paketList.innerHTML = '';
+    
+    game.packages.forEach((pkg, index) => {
+        const paketDiv = document.createElement('div');
+        paketDiv.className = 'paket';
+        paketDiv.innerHTML = `
+            <b>${pkg.name}</b>
+            <div class="price">Rp ${pkg.price.toLocaleString()}</div>
+        `;
+        
+        paketDiv.addEventListener('click', function() {
+            document.querySelectorAll('.paket').forEach(p => p.classList.remove('active'));
+            this.classList.add('active');
+            selectedPackage = pkg;
+            updateSummary();
+        });
+        
+        paketList.appendChild(paketDiv);
+    });
+    
+    // Update payment methods for pulsa
+    if (currentGame === 'pulsa') {
+        document.querySelectorAll('.payment-option').forEach(option => {
+            if (!option.classList.contains('qris')) {
+                option.style.display = 'none';
+            }
+        });
+        document.querySelector('.payment-option.qris').click();
+    } else {
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.style.display = 'flex';
+        });
+    }
+    
+    // Update summary game name
+    document.getElementById('summary-game').textContent = game.name;
+}
+
+// Handle input validation
+function handleInput() {
+    const input = document.getElementById('idgame');
+    let value = input.value;
+    
+    switch(currentGame) {
+        case 'ff':
+            // Hanya angka untuk Free Fire
+            value = value.replace(/\D/g, '');
+            break;
+        case 'ml':
+            // Format: 12345(1234)
+            value = value.replace(/[^0-9()]/g, '');
+            // Auto insert kurung jika belum ada
+            if (value.length >= 5 && !value.includes('(')) {
+                value = value.substring(0, 5) + '(' + value.substring(5);
+            }
+            break;
+        case 'bs':
+            // Hanya angka untuk Bloods Strike
+            value = value.replace(/\D/g, '');
+            break;
+        case 'pulsa':
+            // Format nomor telepon Indonesia
+            value = value.replace(/\D/g, '');
+            if (value.startsWith('0')) {
+                value = '62' + value.substring(1);
+            } else if (value.startsWith('8')) {
+                value = '62' + value;
+            }
+            break;
+    }
+    
+    input.value = value;
+}
+
+// Show form with animation
+function showForm() {
+    const form = document.getElementById('form-container');
+    form.style.display = 'block';
+}
+
+// Update order summary
+function updateSummary() {
+    const idInput = document.getElementById('idgame').value;
+    const game = gameData[currentGame];
+    
+    // Update ID in summary
+    document.getElementById('summary-id').textContent = idInput || '-';
+    
+    // Update package in summary
+    if (selectedPackage) {
+        document.getElementById('summary-paket').textContent = selectedPackage.name;
+        document.getElementById('summary-harga').textContent = `Rp ${selectedPackage.price.toLocaleString()}`;
+        document.getElementById('summary-total').textContent = `Rp ${selectedPackage.price.toLocaleString()}`;
+    } else {
+        document.getElementById('summary-paket').textContent = '-';
+        document.getElementById('summary-harga').textContent = 'Rp 0';
+        document.getElementById('summary-total').textContent = 'Rp 0';
+    }
+}
+
+// Checkout function
+function checkout() {
+    const idInput = document.getElementById('idgame').value;
+    
+    // Validation
+    if (!idInput) {
+        alert(`Bos-tuan besar, mohon masukkan ${currentGame === 'pulsa' ? 'nomor telepon' : 'ID game'} terlebih dahulu!`);
+        return;
+    }
+    
+    if (!selectedPackage) {
+        alert('Bos-tuan besar, silakan pilih paket terlebih dahulu!');
+        return;
+    }
+    
+    // Build WhatsApp message
+    const game = gameData[currentGame];
+    let message = `*TOP UP GAME - DHUHA TOPUP*\n`;
+    message += `════════════════════\n\n`;
+    message += `🎮 *Game:* ${game.name}\n`;
+    message += `🆔 *ID:* ${idInput}\n`;
+    message += `📦 *Paket:* ${selectedPackage.name}\n`;
+    message += `💰 *Harga:* Rp ${selectedPackage.price.toLocaleString()}\n`;
+    message += `💳 *Metode Bayar:* ${selectedPayment}\n\n`;
+    message += `════════════════════\n`;
+    message += `📞 *CS:* ${phoneNumber}\n`;
+    message += `⏰ *Status:* Menunggu Pembayaran\n\n`;
+    message += `_Silakan transfer sesuai total di atas, lalu konfirmasi pembayaran._`;
+    
+    // Encode message for URL
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+    
+    // Open WhatsApp
+    window.open(whatsappURL, '_blank');
+    
+    // Confirmation
+    alert('Bos-tuan besar, Anda akan diarahkan ke WhatsApp untuk konfirmasi pesanan!');
+}
+
+// Add floating WhatsApp button
+const whatsappBtn = document.createElement('a');
+whatsappBtn.href = `https://wa.me/${phoneNumber}`;
+whatsappBtn.target = '_blank';
+whatsappBtn.innerHTML = '<i class="fab fa-whatsapp"></i>';
+whatsappBtn.style.cssText = `
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    text-decoration: none;
+    transition: all 0.3s;
+`;
+whatsappBtn.addEventListener('mouseenter', function() {
+    this.style.transform = 'scale(1.1)';
+    this.style.boxShadow = '0 8px 25px rgba(37, 211, 102, 0.5)';
+});
+whatsappBtn.addEventListener('mouseleave', function() {
+    this.style.transform = 'scale(1)';
+    this.style.boxShadow = '0 5px 20px rgba(37, 211, 102, 0.4)';
+});
+document.body.appendChild(whatsappBtn);
+</script>
+</body>
+</html>
